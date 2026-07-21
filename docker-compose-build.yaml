@@ -1,180 +1,59 @@
+# ============================================================
+#  使用： docker compose -f docker-compose-build.yaml up -d
+#  适用：已克隆仓库、需要本地构建 go-proxy / hubcmdui 镜像的场景。
+#        仅需拉取现成镜像请改用 docker-compose.yaml
+# ============================================================
+#
+# 端口说明：
+#   - go-proxy  容器内部 :5000，对主机发布为 50000
+#              nginx / caddy 把各注册表子域反代到 localhost:50000）
+#   - go-proxy  :5001  管理 API 端口（仅 docker 内部可达，host 不映射，不对外暴露）
+#   - hubcmd-ui :30080 网页管理面板（访问 http://<服务器IP>:30080/admin 进行管理）
+
 services:
-  ## docker hub
-  dockerhub:
-    container_name: reg-docker-hub
-    image: dqzboy/registry:latest
+  go-proxy:
+    container_name: reg-go-proxy
+    build:
+      context: ./go-proxy
+      dockerfile: Dockerfile
     restart: always
     environment:
       - OTEL_TRACES_EXPORTER=none
-      #- http=http://host:port
-      #- https=http://host:port
+      - GO_PROXY_ADMIN_TOKEN=${GO_PROXY_ADMIN_TOKEN:-change-me-to-a-strong-random-token}
+      # 如需通过本地代理访问上游，可设置：
+      # - HTTP_PROXY=http://host:port
+      # - HTTPS_PROXY=http://host:port
     volumes:
-      - ./registry/data:/var/lib/registry
-      - ./registry-hub.yml:/etc/distribution/config.yml
-      #- ./htpasswd:/auth/htpasswd
+      # 配置持久化：宿主机目录挂载，容器内配置在 /app/config.d/config.yaml
+      - ./config/go-proxy:/app/config.d
     ports:
-      - 51000:5000
+      - 50000:5000
     networks:
       - registry-net
 
-  ## ghcr.io
-  ghcr:
-    container_name: reg-ghcr
-    image: dqzboy/registry:latest
+  hubcmd-ui:
+    container_name: hubcmd-ui
+    build:
+      context: ./hubcmdui
+      dockerfile: Dockerfile
     restart: always
+    depends_on:
+      - go-proxy
     environment:
-      - OTEL_TRACES_EXPORTER=none
-      #- http=http://host:port
-      #- https=http://host:port
+      # 指向 go-proxy 的管理端口
+      - GO_PROXY_ADMIN_URL=http://go-proxy:5001
+      - GO_PROXY_ADMIN_TOKEN=${GO_PROXY_ADMIN_TOKEN:-change-me-to-a-strong-random-token}
+      - SECURE_COOKIE=false
+      # HTTP代理配置（按需开启）
+      # - HTTP_PROXY=http://proxy.example.com:8080
+      # - HTTPS_PROXY=https://proxy.example.com:8080
+      # - NO_PROXY=localhost,127.0.0.1,.local
     volumes:
-      - ./registry/data:/var/lib/registry
-      - ./registry-ghcr.yml:/etc/distribution/config.yml
-      #- ./htpasswd:/auth/htpasswd
+      - /var/run/docker.sock:/var/run/docker.sock
+      # SQLite 数据库文件
+      - ./hubcmdui/data:/app/data
     ports:
-      - 52000:5000
-    networks:
-      - registry-net
-
-  ## gcr.io
-  gcr:
-    container_name: reg-gcr
-    image: dqzboy/registry:latest
-    restart: always
-    environment:
-      - OTEL_TRACES_EXPORTER=none
-      #- http=http://host:port
-      #- https=http://host:port
-    volumes:
-      - ./registry/data:/var/lib/registry
-      - ./registry-gcr.yml:/etc/distribution/config.yml
-      #- ./htpasswd:/auth/htpasswd
-    ports:
-      - 53000:5000
-    networks:
-      - registry-net
-
-  ## k8s.gcr.io
-  k8sgcr:
-    container_name: reg-k8s-gcr
-    image: dqzboy/registry:latest
-    restart: always
-    environment:
-      - OTEL_TRACES_EXPORTER=none
-      #- http=http://host:port
-      #- https=http://host:port
-    volumes:
-      - ./registry/data:/var/lib/registry
-      - ./registry-k8sgcr.yml:/etc/distribution/config.yml
-      #- ./htpasswd:/auth/htpasswd
-    ports:
-      - 54000:5000
-    networks:
-      - registry-net
-
-  ## registry.k8s.io
-  k8s:
-    container_name: reg-k8s
-    image: dqzboy/registry:latest
-    restart: always
-    environment:
-      - OTEL_TRACES_EXPORTER=none
-      #- http=http://host:port
-      #- https=http://host:port
-    volumes:
-      - ./registry/data:/var/lib/registry
-      - ./registry-k8s.yml:/etc/distribution/config.yml
-      #- ./htpasswd:/auth/htpasswd
-    ports:
-      - 55000:5000
-    networks:
-      - registry-net
-  
-  ## quay.io
-  quay:
-    container_name: reg-quay
-    image: dqzboy/registry:latest
-    restart: always
-    environment:
-      - OTEL_TRACES_EXPORTER=none
-      #- http=http://host:port
-      #- https=http://host:port
-    volumes:
-      - ./registry/data:/var/lib/registry
-      - ./registry-quay.yml:/etc/distribution/config.yml
-      #- ./htpasswd:/auth/htpasswd
-    ports:
-      - 56000:5000
-    networks:
-      - registry-net
-
-  ## mcr.microsoft.com
-  mcr:
-    container_name: reg-mcr
-    image: dqzboy/registry:latest
-    restart: always
-    environment:
-      - OTEL_TRACES_EXPORTER=none
-      #- http=http://host:port
-      #- https=http://host:port
-    volumes:
-      - ./registry/data:/var/lib/registry
-      - ./registry-mcr.yml:/etc/distribution/config.yml
-      #- ./htpasswd:/auth/htpasswd
-    ports:
-      - 57000:5000
-    networks:
-      - registry-net
-
-  ## docker.elastic.co
-  elastic:
-    container_name: reg-elastic
-    image: dqzboy/registry:latest
-    restart: always
-    environment:
-      - OTEL_TRACES_EXPORTER=none
-      #- http=http://host:port
-      #- https=http://host:port
-    volumes:
-      - ./registry/data:/var/lib/registry
-      - ./registry-elastic.yml:/etc/distribution/config.yml
-      #- ./htpasswd:/auth/htpasswd
-    ports:
-      - 58000:5000
-    networks:
-      - registry-net
-
-  ## nvcr.io
-  nvcr:
-    container_name: reg-nvcr
-    image: dqzboy/registry:latest
-    restart: always
-    environment:
-      - OTEL_TRACES_EXPORTER=none
-      #- http=http://host:port
-      #- https=http://host:port
-    volumes:
-      - ./registry/data:/var/lib/registry
-      - ./registry-nvcr.yml:/etc/distribution/config.yml
-      #- ./htpasswd:/auth/htpasswd
-    ports:
-      - 59000:5000
-    networks:
-      - registry-net
-
-  ## UI
-  registry-ui:
-    container_name: registry-ui
-    image: dqzboy/docker-registry-ui:latest
-    environment:
-      - DOCKER_REGISTRY_URL=http://reg-docker-hub:5000
-      # [必须]使用 openssl rand -hex 16 生成唯一值
-      - SECRET_KEY_BASE=9f18244a1e1179fa5aa4a06a335d01b2
-      # 启用Image TAG 的删除按钮
-      - ENABLE_DELETE_IMAGES=true
-      - NO_SSL_VERIFICATION=true
-    restart: always
-    ports:
-      - 50000:8080
+      - 30080:3000
     networks:
       - registry-net
 
