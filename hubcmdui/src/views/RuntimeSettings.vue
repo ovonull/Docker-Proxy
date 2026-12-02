@@ -111,6 +111,29 @@
               </section>
             </div>
           </el-card>
+
+          <el-card shadow="never" class="settings-card">
+            <template #header>
+              <div class="card-title">
+                <div>
+                  <strong>{{ t('runtimeSettings.codeSection') }}</strong>
+                  <span>{{ t('runtimeSettings.codeSectionDesc') }}</span>
+                </div>
+                <el-tag type="warning" effect="plain">{{ t('runtimeSettings.codeSectionNotice') }}</el-tag>
+              </div>
+            </template>
+
+            <el-form label-position="top" class="host-form">
+              <el-form-item :label="t('runtimeSettings.headCode')">
+                <el-input v-model="form.headCode" type="textarea" :rows="8" spellcheck="false" />
+                <div class="field-help">{{ t('runtimeSettings.headCodeHelp') }}</div>
+              </el-form-item>
+              <el-form-item :label="t('runtimeSettings.bodyCode')">
+                <el-input v-model="form.bodyCode" type="textarea" :rows="6" spellcheck="false" />
+                <div class="field-help">{{ t('runtimeSettings.bodyCodeHelp') }}</div>
+              </el-form-item>
+            </el-form>
+          </el-card>
         </section>
 
         <aside class="side-column">
@@ -209,7 +232,9 @@ const form = reactive({
   registryTagsMax: 5000,
   registryCacheMaxEntries: 512,
   registryTokenCacheMaxEntries: 256,
-  registryCacheCleanupIntervalMs: 60000
+  registryCacheCleanupIntervalMs: 60000,
+  headCode: '',
+  bodyCode: ''
 })
 
 function applyResponse(data) {
