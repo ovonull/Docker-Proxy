@@ -136,6 +136,17 @@ bash -c "$(curl -fsSL https://ghp.ci/https://raw.githubusercontent.com/dqzboy/Do
     </tr>
 </table>
 
+### 自定义代码（Google 广告）
+
+后台 → 系统参数 → 自定义代码，有两块输入：
+
+- **头部代码**：写入公开页 `</head>` 之前，放 Google AdSense 的 `adsbygoogle.js` 脚本。
+- **底部代码**：写入公开页 `</body>` 之前，放广告位 `<ins>` 标签、统计脚本等。
+
+留空则不注入。保存后立即生效，刷新公开页即可看到，不用重启容器。管理后台 `/admin` 不注入。配置存在数据库的 `runtimeSettings` 里，只有登录管理员能改。
+
+这段代码会按原文在每个访客的浏览器里执行，只放可信来源。
+
 ---
 
 ## 🛠 本地开发

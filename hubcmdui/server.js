@@ -42,13 +42,41 @@ const { executeOnce } = require('./lib/initScheduler');
 const app = express();
 const server = http.createServer(app);
 
+// 把后台保存的自定义代码插进构建产物。用函数替换，避免代码里的 $& 被当成替换模式。
+function injectCode(html, headCode, bodyCode) {
+  let out = html;
+  if (headCode) out = out.replace('</head>', () => headCode + '\n</head>');
+  if (bodyCode) out = out.replace('</body>', () => bodyCode + '\n</body>');
+  return out;
+}
+
+// 管理页和公开页共用同一份 index.html，这里按需注入并关掉缓存。
+const serveDist = (req, res) => {
+  const distIndex = path.join(__dirname, 'web', 'dist', 'index.html');
+  if (!require('fs').existsSync(distIndex)) {
+    return res.status(503).type('text/plain').send('前端未构建，请先执行 npm run build 生成 web/dist');
+  }
+  res.set('Cache-Control', 'no-store');
+  // 后台自己不注入，免得广告脚本干扰管理页。
+  if (req.path.startsWith('/admin')) {
+    return res.sendFile(distIndex);
+  }
+  const headCode = runtimeSettingsService.get('headCode') || '';
+  const bodyCode = runtimeSettingsService.get('bodyCode') || '';
+  const html = injectCode(require('fs').readFileSync(distIndex, 'utf8'), headCode, bodyCode);
+  return res.type('html').send(html);
+};
+
 app.set('trust proxy', 1);
 
 // 配置中间件
 app.use(cors());
 app.use(express.json());
+// /index.html 也能命中注入逻辑，不能被静态目录直接返回。
+app.get('/index.html', serveDist);
 // 托管 Vue 构建产物（npm run build 输出到 web/dist），用于生产环境提供新前端
-app.use(express.static(path.join(__dirname, 'web', 'dist')));
+// index:false 是必须的：否则 / 会被静态目录直接返回，绕过自定义代码注入。
+app.use(express.static(path.join(__dirname, 'web', 'dist'), { index: false }));
 app.use(bodyParser.urlencoded({ extended: true }));
 const sessionMiddleware = session({
   secret: config.sessionSecret,
@@ -137,14 +165,6 @@ app.use('/api', (req, res, next) => requireFreshPassword(req, res, next));
 // 页面路由：统一返回 Vue 构建产物（web/dist/index.html）。
 // 旧的 jQuery 前端（web/index.html / web/admin.html / web/docs.html）已删除，
 // 未构建时不再回退到任何旧页面，而是返回 503 提示，由运维执行 `npm run build` 生成 web/dist。
-const serveDist = (req, res) => {
-  const distIndex = path.join(__dirname, 'web', 'dist', 'index.html');
-  if (require('fs').existsSync(distIndex)) {
-    return res.sendFile(distIndex);
-  }
-  res.status(503).type('text/plain').send('前端未构建，请先执行 npm run build 生成 web/dist');
-};
-
 app.get('/', serveDist);
 app.get('/admin', serveDist);
 app.get('/docs', serveDist);
@@ -163,10 +183,7 @@ app.get('/docs', serveDist);
 // 原有 /admin、/docs 等显式路由已在前方注册，不受影响
 app.use((req, res, next) => {
   if (req.method === 'GET' && !req.path.startsWith('/api/')) {
-    const distIndex = path.join(__dirname, 'web', 'dist', 'index.html');
-    if (require('fs').existsSync(distIndex)) {
-      return res.sendFile(distIndex);
-    }
+    return serveDist(req, res);
   }
   next();
 });

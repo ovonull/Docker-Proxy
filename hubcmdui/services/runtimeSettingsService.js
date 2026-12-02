@@ -13,7 +13,9 @@ const DEFAULTS = Object.freeze({
   registryTagsMax: 5000,
   registryCacheMaxEntries: 512,
   registryTokenCacheMaxEntries: 256,
-  registryCacheCleanupIntervalMs: 60 * 1000
+  registryCacheCleanupIntervalMs: 60 * 1000,
+  headCode: '',
+  bodyCode: ''
 });
 
 const ENV_MAP = Object.freeze({
@@ -34,7 +36,9 @@ const FIELD_META = Object.freeze({
   registryTagsMax: { type: 'integer', min: 100, max: 20000, hotReloadable: true, requiresRestart: false },
   registryCacheMaxEntries: { type: 'integer', min: 16, max: 5000, hotReloadable: true, requiresRestart: false },
   registryTokenCacheMaxEntries: { type: 'integer', min: 16, max: 5000, hotReloadable: true, requiresRestart: false },
-  registryCacheCleanupIntervalMs: { type: 'integer', min: 10 * 1000, max: 60 * 60 * 1000, hotReloadable: true, requiresRestart: false }
+  registryCacheCleanupIntervalMs: { type: 'integer', min: 10 * 1000, max: 60 * 60 * 1000, hotReloadable: true, requiresRestart: false },
+  headCode: { type: 'string', hotReloadable: true, requiresRestart: false },
+  bodyCode: { type: 'string', hotReloadable: true, requiresRestart: false }
 });
 
 let currentSettings = { ...DEFAULTS };
@@ -93,8 +97,19 @@ function normalizeSettings(input, base = DEFAULTS) {
     registryTagsMax: parseInteger(merged.registryTagsMax, 'registryTagsMax'),
     registryCacheMaxEntries: parseInteger(merged.registryCacheMaxEntries, 'registryCacheMaxEntries'),
     registryTokenCacheMaxEntries: parseInteger(merged.registryTokenCacheMaxEntries, 'registryTokenCacheMaxEntries'),
-    registryCacheCleanupIntervalMs: parseInteger(merged.registryCacheCleanupIntervalMs, 'registryCacheCleanupIntervalMs')
+    registryCacheCleanupIntervalMs: parseInteger(merged.registryCacheCleanupIntervalMs, 'registryCacheCleanupIntervalMs'),
+    headCode: normalizeCode(merged.headCode),
+    bodyCode: normalizeCode(merged.bodyCode)
   };
+}
+
+// 自定义代码按原文保存，不能 trim：换行是代码的一部分。
+function normalizeCode(value) {
+  const text = value == null ? '' : String(value);
+  if (text.length > 20000) {
+    throw new Error('自定义代码不能超过 20000 字符');
+  }
+  return text;
 }
 
 function readEnvironmentSettings() {
