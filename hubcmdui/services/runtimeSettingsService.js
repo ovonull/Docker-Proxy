@@ -103,11 +103,11 @@ function normalizeSettings(input, base = DEFAULTS) {
   };
 }
 
-// 自定义代码按原文保存，不能 trim：换行是代码的一部分。
+// 代码按原文存储，不做裁剪；换行属于代码内容。
 function normalizeCode(value) {
   const text = value == null ? '' : String(value);
   if (text.length > 20000) {
-    throw new Error('自定义代码不能超过 20000 字符');
+    throw new Error('自定义代码长度上限 20000 字符');
   }
   return text;
 }
