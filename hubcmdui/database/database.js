@@ -454,7 +454,30 @@ docker info
    * 升级库由 createTables 末尾的 ensureDefaultMenuItems 负责幂等补全默认项，
    * 此处不重复插入，避免与 ensureDefaultMenuItems 顺序冲突。
    */
+  // 菜单默认项只种子化一次。用户删掉 GitHub / 介绍后保存菜单，
+  // 标记会写入 configs，后续启动不再重新插入。
+  async isMenuSeeded() {
+    try {
+      const flag = await this.get("SELECT value FROM configs WHERE key = 'menusSeeded'");
+      return !!flag && String(flag.value) === 'true';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async markMenuSeeded() {
+    try {
+      await this.run(
+        'INSERT OR REPLACE INTO configs (key, value, type, description) VALUES (?, ?, ?, ?)',
+        ['menusSeeded', 'true', 'boolean', '默认菜单项已完成种子化']
+      );
+    } catch (error) {
+      logger.error('标记菜单种子化状态失败:', error);
+    }
+  }
+
   async createDefaultMenuItems() {
+    if (await this.isMenuSeeded()) return;
     try {
       const menuCount = await this.get('SELECT COUNT(*) as count FROM menu_items');
 
@@ -474,6 +497,7 @@ docker info
         }
         logger.info('默认菜单项（GitHub / 介绍）已创建');
       }
+      await this.markMenuSeeded();
     } catch (error) {
       logger.error('创建默认菜单项失败:', error);
     }
@@ -487,6 +511,7 @@ docker info
    * GitHub 默认项始终缺失"的问题。
    */
   async ensureDefaultMenuItems() {
+    if (await this.isMenuSeeded()) return;
     const builtIn = [
       { text: 'GitHub', link: 'https://github.com/dqzboy/Docker-Proxy', icon: 'github', new_tab: 1, sort_order: 1 },
       { text: '介绍', link: 'https://docker-proxy-desc.vercel.app/', icon: 'book-open', new_tab: 1, sort_order: 2 }
@@ -502,6 +527,7 @@ docker info
           logger.info(`已补充默认菜单项（${item.text}）`);
         }
       }
+      await this.markMenuSeeded();
     } catch (error) {
       logger.error('补充默认菜单项失败:', error);
     }

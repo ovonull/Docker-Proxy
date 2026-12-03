@@ -333,6 +333,8 @@ class ConfigServiceDB {
         );
       }
 
+      // 用户已接管菜单：写入标记，后续启动不再补默认项。
+      await database.markMenuSeeded();
       logger.info('菜单项配置保存成功');
     } catch (error) {
       logger.error('保存菜单项失败:', error);
