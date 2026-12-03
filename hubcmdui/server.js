@@ -75,7 +75,7 @@ app.use(express.json());
 // /index.html 显式走注入，避免静态中间件绕过。
 app.get('/index.html', serveDist);
 // 托管 Vue 构建产物（npm run build 输出到 web/dist），用于生产环境提供新前端
-// index:false 防止 / 由静态目录直接返回，绕过代码注入。
+// index:false 防止 / 由静态目录直接返回，绕过自定义代码。
 app.use(express.static(path.join(__dirname, 'web', 'dist'), { index: false }));
 app.use(bodyParser.urlencoded({ extended: true }));
 const sessionMiddleware = session({
