@@ -42,7 +42,7 @@ const { executeOnce } = require('./lib/initScheduler');
 const app = express();
 const server = http.createServer(app);
 
-// 把后台保存的自定义代码插进构建产物。用函数替换，避免代码里的 $& 被当成替换模式。
+// 将配置代码写入构建产物。函数式替换，避免代码中的 $& 被当作替换模式。
 function injectCode(html, headCode, bodyCode) {
   let out = html;
   if (headCode) out = out.replace('</head>', () => headCode + '\n</head>');
@@ -50,14 +50,14 @@ function injectCode(html, headCode, bodyCode) {
   return out;
 }
 
-// 管理页和公开页共用同一份 index.html，这里按需注入并关掉缓存。
+// 公开页与后台共用 index.html。按需注入并禁用缓存。
 const serveDist = (req, res) => {
   const distIndex = path.join(__dirname, 'web', 'dist', 'index.html');
   if (!require('fs').existsSync(distIndex)) {
     return res.status(503).type('text/plain').send('前端未构建，请先执行 npm run build 生成 web/dist');
   }
   res.set('Cache-Control', 'no-store');
-  // 后台自己不注入，免得广告脚本干扰管理页。
+  // 后台跳过注入，避免脚本影响管理界面。
   if (req.path.startsWith('/admin')) {
     return res.sendFile(distIndex);
   }
@@ -72,10 +72,10 @@ app.set('trust proxy', 1);
 // 配置中间件
 app.use(cors());
 app.use(express.json());
-// /index.html 也能命中注入逻辑，不能被静态目录直接返回。
+// /index.html 显式走注入，避免静态中间件绕过。
 app.get('/index.html', serveDist);
 // 托管 Vue 构建产物（npm run build 输出到 web/dist），用于生产环境提供新前端
-// index:false 是必须的：否则 / 会被静态目录直接返回，绕过自定义代码注入。
+// index:false 防止 / 由静态目录直接返回，绕过代码注入。
 app.use(express.static(path.join(__dirname, 'web', 'dist'), { index: false }));
 app.use(bodyParser.urlencoded({ extended: true }));
 const sessionMiddleware = session({
