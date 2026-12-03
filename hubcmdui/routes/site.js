@@ -1,7 +1,7 @@
 /**
  * 站点公开信息路由
- * 提供前端页脚等所需的「锁定站点信息」（GitHub 仓库地址等）。
- * 该信息在数据库中以 AES 加密存储且不可更改，此处仅做解密后下发。
+ * 提供前端页脚所需的 GitHub 地址、年份、落地页开关。
+ * GitHub 地址可在后台覆盖；未设置时回退到初始化时锁定的地址。
  */
 const express = require('express');
 const router = express.Router();
@@ -15,12 +15,20 @@ const DEFAULT_GITHUB_URL = 'https://github.com/dqzboy/Docker-Proxy';
 const LANDING_VISIBLE_KEY = 'landingVisible';
 const DEFAULT_LANDING_VISIBLE = true;
 
-// 公开接口：获取站点锁定信息（无需登录）
+// 后台可配置值。未配置时回退到初始化锁定的地址。
+const GITHUB_URL_KEY = 'githubUrl';
+
+async function readGithubUrl() {
+  const configured = await configServiceDB.getConfig(GITHUB_URL_KEY);
+  if (typeof configured === 'string' && configured.trim()) return configured.trim();
+  return (await configServiceDB.getLockedGithubUrl()) || DEFAULT_GITHUB_URL;
+}
+
+// 公开接口：站点信息
 router.get('/', async (req, res) => {
   try {
-    const githubUrl = (await configServiceDB.getLockedGithubUrl()) || DEFAULT_GITHUB_URL;
     res.json({
-      githubUrl,
+      githubUrl: await readGithubUrl(),
       year: new Date().getFullYear(),
       siteName: 'Docker 镜像加速服务'
     });
@@ -30,6 +38,42 @@ router.get('/', async (req, res) => {
       year: new Date().getFullYear(),
       siteName: 'Docker 镜像加速服务'
     });
+  }
+});
+
+// 管理接口：读取仓库地址
+router.get('/github-url', requireLogin, async (req, res) => {
+  try {
+    res.json({ githubUrl: await readGithubUrl() });
+  } catch (error) {
+    logger.error('读取 GitHub 地址失败:', error);
+    res.status(500).json({ error: '读取失败', details: error.message });
+  }
+});
+
+// 管理接口：更新仓库地址
+router.put('/github-url', requireLogin, async (req, res) => {
+  try {
+    const { githubUrl } = req.body || {};
+    const value = String(githubUrl == null ? '' : githubUrl).trim();
+    if (!value) {
+      return res.status(400).json({ error: 'GitHub 地址不能为空' });
+    }
+    let parsed;
+    try {
+      parsed = new URL(value);
+    } catch (_) {
+      return res.status(400).json({ error: 'GitHub 地址格式不正确' });
+    }
+    if (!['http:', 'https:'].includes(parsed.protocol) || !parsed.hostname) {
+      return res.status(400).json({ error: 'GitHub 地址只支持 http/https' });
+    }
+    await configServiceDB.saveConfig(GITHUB_URL_KEY, value, '页脚 GitHub 仓库地址');
+    logger.info(`站点 GitHub 地址已更新: ${value}`);
+    res.json({ success: true, githubUrl: value });
+  } catch (error) {
+    logger.error('保存 GitHub 地址失败:', error);
+    res.status(500).json({ error: '保存失败', details: error.message });
   }
 });
 

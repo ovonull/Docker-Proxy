@@ -63,6 +63,34 @@
       </div>
     </el-card>
 
+    <!-- ============ 页脚仓库地址 ============ -->
+    <el-card shadow="never" class="section-card">
+      <div class="section-head">
+        <div class="section-icon icon-landing">
+          <el-icon><Link /></el-icon>
+        </div>
+        <div style="flex: 1;">
+          <div class="section-title">{{ t('basic.githubSectionTitle') }}</div>
+          <div class="muted">{{ t('basic.githubSectionDesc') }}</div>
+        </div>
+      </div>
+
+      <el-form label-position="top" class="github-form">
+        <el-form-item :label="t('basic.githubUrlLabel')">
+          <el-input
+            v-model="githubForm.githubUrl"
+            :placeholder="t('basic.githubUrlPlaceholder')"
+            clearable
+            spellcheck="false"
+          />
+          <div class="muted github-hint">{{ t('basic.githubUrlHint') }}</div>
+        </el-form-item>
+        <el-button type="primary" :loading="savingGithub" @click="onSaveGithub">
+          {{ t('basic.githubSave') }}
+        </el-button>
+      </el-form>
+    </el-card>
+
     <!-- ============ Registry 平台配置 ============ -->
     <el-card shadow="never" class="section-card">
       <div class="section-head">
@@ -154,14 +182,16 @@
 import { ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { Picture, Check, Box, Files, View } from '@element-plus/icons-vue'
+import { Picture, Check, Box, Files, View, Link } from '@element-plus/icons-vue'
 import {
   getConfig,
   saveConfig,
   getRegistryConfigs,
   updateRegistryConfig,
   getLandingVisible,
-  setLandingVisible
+  setLandingVisible,
+  getGithubUrl,
+  updateGithubUrl
 } from '../services'
 
 const { t } = useI18n()
@@ -171,6 +201,8 @@ const registries = ref([])
 const loadingReg = ref(false)
 const loadingLogo = ref(false)
 const loadingLanding = ref(false)
+const githubForm = ref({ githubUrl: '' })
+const savingGithub = ref(false)
 const savingId = ref(null)
 
 // 前台落地页展示开关：默认开启；初次加载失败按"开启"展示开关，避免管理员误以为坏了。
@@ -196,6 +228,28 @@ async function onToggleLanding(val) {
     ElMessage.error(t('basic.saveFailed', { msg: e.response?.data?.error || e.message }))
   } finally {
     loadingLanding.value = false
+  }
+}
+
+async function loadGithubUrl() {
+  try {
+    const r = await getGithubUrl()
+    githubForm.value.githubUrl = (r && r.githubUrl) || ''
+  } catch (e) {
+    // 静默失败，保留空值
+  }
+}
+
+async function onSaveGithub() {
+  savingGithub.value = true
+  try {
+    const r = await updateGithubUrl(githubForm.value.githubUrl)
+    githubForm.value.githubUrl = (r && r.githubUrl) || githubForm.value.githubUrl
+    ElMessage.success(t('basic.githubSaved'))
+  } catch (e) {
+    ElMessage.error(t('basic.saveFailed', { msg: e.response?.data?.error || e.message }))
+  } finally {
+    savingGithub.value = false
   }
 }
 
@@ -291,6 +345,7 @@ onMounted(() => {
   loadLogo()
   loadRegistries()
   loadLandingVisible()
+  loadGithubUrl()
 })
 </script>
 
