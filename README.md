@@ -146,19 +146,8 @@ npm run dev
 
 ---
 
-## 🤝 参与贡献
-
-感谢所有做过贡献的人!
-
-<a href="https://github.com/ovonull/Docker-Proxy/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=ovonull/Docker-Proxy" />
-</a>
-
 ## License
 Docker-Proxy is available under the [Apache 2 license](./LICENSE)
 
 ---
 
-## Star History
-
-[![Star History Chart](https://api.star-history.com/chart?repos=ovonull/Docker-Proxy&type=date&legend=top-left-EjzvSN6Tl7n6XeO6NJ_ofFH0PIh0f1Toe_deHw_j31JlKL7LcFovwrmo75dW3KntbCxpEaoG8YibZA)](https://www.star-history.com/?repos=ovonull%2FDocker-Proxy&type=date&legend=top-left)
