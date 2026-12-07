@@ -12,7 +12,6 @@
 
 <div align="center">
 
-[![GitHub contributors](https://img.shields.io/github/contributors/ovonull/Docker-Proxy)](https://github.com/ovonull/Docker-Proxy/graphs/contributors)
 [![GitHub Issues](https://img.shields.io/github/issues/ovonull/Docker-Proxy.svg)](https://github.com/ovonull/Docker-Proxy/issues)
 [![GitHub Pull Requests](https://img.shields.io/github/stars/ovonull/Docker-Proxy)](https://github.com/ovonull/Docker-Proxy)
 [![HitCount](https://views.whatilearened.today/views/github/ovonull/Docker-Proxy.svg)](https://github.com/ovonull/Docker-Proxy)
@@ -143,19 +142,7 @@ Service listens on `:3000` by default; admin entry at `http://localhost:3000/adm
 
 ---
 
-## 🤝 Contributing
-
-Thanks to everyone who has contributed!
-
-<a href="https://github.com/ovonull/Docker-Proxy/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=ovonull/Docker-Proxy" />
-</a>
-
 ## License
 Docker-Proxy is available under the [Apache 2 license](./LICENSE)
 
 ---
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/chart?repos=ovonull/Docker-Proxy&type=date&legend=top-left-EjzvSN6Tl7n6XeO6NJ_ofFH0PIh0f1Toe_deHw_j31JlKL7LcFovwrmo75dW3KntbCxpEaoG8YibZA)](https://www.star-history.com/?repos=ovonull%2FDocker-Proxy&type=date&legend=top-left)

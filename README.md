@@ -12,7 +12,6 @@
 
 <div align="center">
 
-[![GitHub contributors](https://img.shields.io/github/contributors/ovonull/Docker-Proxy)](https://github.com/ovonull/Docker-Proxy/graphs/contributors)
 [![GitHub Issues](https://img.shields.io/github/issues/ovonull/Docker-Proxy.svg)](https://github.com/ovonull/Docker-Proxy/issues)
 [![GitHub Pull Requests](https://img.shields.io/github/stars/ovonull/Docker-Proxy)](https://github.com/ovonull/Docker-Proxy)
 [![HitCount](https://views.whatilearened.today/views/github/ovonull/Docker-Proxy.svg)](https://github.com/ovonull/Docker-Proxy)
@@ -150,4 +149,3 @@ npm run dev
 Docker-Proxy is available under the [Apache 2 license](./LICENSE)
 
 ---
-
