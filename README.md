@@ -18,9 +18,9 @@
 [![HitCount](https://views.whatilearened.today/views/github/ovonull/Docker-Proxy.svg)](https://github.com/ovonull/Docker-Proxy)
 [![GitHub license](https://img.shields.io/github/license/ovonull/Docker-Proxy)](https://github.com/ovonull/Docker-Proxy/blob/main/LICENSE)
 
-📢 <a href="https://t.me/+ghs_XDp1vwxkMGU9" style="font-size: 15px;">交流群</a>  | [交流社区](https://www.dqzboy.com/community/)
-
 </div>
+
+> **来源说明**：本项目基于 [dqzboy/Docker-Proxy](https://github.com/dqzboy/Docker-Proxy) 修改，遵循 Apache 2.0 许可证。感谢原作者的贡献。
 
 ---
 
@@ -30,8 +30,6 @@
 <details>
 <summary><strong>免费域名证书申请</strong></summary>
 <div>
-
-**方式一：** [Acme.sh自动生成和续订Lets Encrypt免费SSL证书](https://www.dqzboy.com/16437.html)
 
 **方式二：** 域名托管到[Cloudflare 开启免费SSL证书](https://www.cloudflare.com/zh-cn/application-services/products/ssl/)
 
@@ -54,7 +52,6 @@
 - [x] **Registry 管理**：每个 Registry 独立配置管理，在线管理镜像代理（注册表）与服务设置，无需手动编辑配置文件
 - [x] **IP 访问控制**：IP 黑白名单，控制谁能通过本服务拉取镜像。支持单个 IP 与 CIDR 网段
 
-
 ## 📦 部署
 
 ### Docker 部署
@@ -62,7 +59,6 @@
 ```bash
 docker compose up -d
 ```
-
 
 ### 一键部署脚本
 仓库内置 [`install/DockerProxy_Install.sh`](./install/DockerProxy_Install.sh)，交互式菜单一键完成「安装依赖 → 启动 Docker 镜像加速 →（可选）渲染 Nginx/Caddy 反代」。
@@ -100,40 +96,6 @@ bash -c "$(curl -fsSL https://ghp.ci/https://raw.githubusercontent.com/ovonull/D
 - **默认账户**: `root` / `admin@123`  **部署后请及时修改默认账号和密码**
 
 <br/>
-<table>
-    <tr>
-      <td width="50%" align="center"><b>镜像加速</b></td>
-      <td width="50%" align="center"><b>镜像搜索</b></td>
-    </tr>
-    <tr>
-        <td width="50%" align="center"><img src="https://cdn.jsdelivr.net/gh/dqzboy/Images/picture/hubcmdui-images.png?raw=true"></td>
-        <td width="50%" align="center"><img src="https://cdn.jsdelivr.net/gh/dqzboy/Images/picture/hubcmdui-images-search.png?raw=true"></td>
-    </tr>
-    <tr>
-      <td width="50%" align="center"><b>Registry 管理</b></td>
-      <td width="50%" align="center"><b>Registry 配置</b></td>
-    </tr>
-    <tr>
-        <td width="50%" align="center"><img src="https://cdn.jsdelivr.net/gh/dqzboy/Images/picture/hubcmdui-go-config.png?raw=true"></td>
-        <td width="50%" align="center"><img src="https://cdn.jsdelivr.net/gh/dqzboy/Images/picture/hubcmdui-registry-manager.png?raw=true"></td>
-    </tr>
-    <tr>
-      <td width="50%" align="center"><b>系统看板</b></td>
-      <td width="50%" align="center"><b>流量监控</b></td>
-    </tr>
-    <tr>
-        <td width="50%" align="center"><img src="https://cdn.jsdelivr.net/gh/dqzboy/Images/picture/hubcmd-ui-dashboard.png?raw=true"></td>
-        <td width="50%" align="center"><img src="https://cdn.jsdelivr.net/gh/dqzboy/Images/picture/hubcmdui-Traffic.png?raw=true"></td>
-    </tr>
-    <tr>
-      <td width="50%" align="center"><b>访问控制</b></td>
-      <td width="50%" align="center"><b>网络测试</b></td>
-    </tr>
-    <tr>
-        <td width="50%" align="center"><img src="https://cdn.jsdelivr.net/gh/dqzboy/Images/picture/hubcmd-ui-ipaccess.png?raw=true"></td>
-        <td width="50%" align="center"><img src="https://cdn.jsdelivr.net/gh/dqzboy/Images/picture/hubcmdui-network-test.png?raw=true"></td>
-    </tr>
-</table>
 
 ---
 
@@ -184,46 +146,6 @@ npm run dev
 
 ---
 
-## 💌 推广
-
-<table>
-  <tr>
-    <td width="33.33%" align="center">
-      <a href="https://docker-proxy-desc.vercel.app/cloudcone.html"><img src="https://cdn.jsdelivr.net/gh/dqzboy/Images/dqzboy-proxy/111.png?raw=true" alt="CloudCone" width="280" height="158"><br><strong>CloudCone</strong></a><br>
-      <sub>灵活按需付费的云服务器</sub>
-    </td>
-    <td width="33.33%" align="center">
-      <a href="https://docker-proxy-desc.vercel.app/dedione.html"><img src="https://cdn.jsdelivr.net/gh/dqzboy/Images/picture/dedione-vps.png?raw=true" alt="DediOne" width="280" height="158"><br><strong>DediOne</strong></a><br>
-      <sub>快速可靠的网站托管服务</sub>
-    </td>
-    <td width="33.33%" align="center">
-      <a href="https://docker-proxy-desc.vercel.app/dedirock.html"><img src="https://cdn.jsdelivr.net/gh/dqzboy/Images/picture/DediRock.png?raw=true" alt="DediRock" width="280" height="158"><br><strong>DediRock</strong></a><br>
-      <sub>美国多机房高性价比 VPS</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="33.33%" align="center">
-      <a href="https://www.krill-code.com/register?invite=LV6LTOYQFV"><img src="https://cdn.jsdelivr.net/gh/dqzboy/Images/picture/krill-ai.png?raw=true" alt="AI Model API" width="280" height="158"><br><strong>AI 聚合</strong></a><br>
-      <sub> AI模型聚合中继平台：订阅套餐与按量计费</sub>
-    </td>
-    <td width="33.33%" align="center">
-      <a href="https://docker-proxy-desc.vercel.app/racknerd.html"><img src="https://cdn.jsdelivr.net/gh/dqzboy/Images/dqzboy-proxy/Image_2025-07-07_16-14-49.png?raw=true" alt="RackNerd" width="280" height="158"><br><strong>RackNerd</strong></a><br>
-      <sub>适合建站和 Docker服务的海外 VPS</sub>
-    </td>
-    <td width="33.33%"><!-- 新推广位 --></td>
-  </tr>
-</table>
-
----
-
-<p align="center">
-  <strong>推广合作</strong><br>
-  仅接受长期稳定运营、信誉良好的商家<br>
-  <a href="https://t.me/RelayHubBot">Telegram</a> · <a href="mailto:support@dqzboy.com">support@dqzboy.com</a>
-</p>
-
----
-
 ## 🤝 参与贡献
 
 感谢所有做过贡献的人!
@@ -232,11 +154,6 @@ npm run dev
   <img src="https://contrib.rocks/image?repo=ovonull/Docker-Proxy" />
 </a>
 
-## ❤ 鸣谢
-感谢以下项目的开源的付出：
-
-项目参考了 [CNCF Distribution](https://distribution.github.io/distribution/) 的镜像代理设计思路。
-
 ## License
 Docker-Proxy is available under the [Apache 2 license](./LICENSE)
 
@@ -244,4 +161,4 @@ Docker-Proxy is available under the [Apache 2 license](./LICENSE)
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/chart?repos=ovonull/Docker-Proxy&type=date&legend=top-left&sealed_token=SfUpnp7CeJMr2_b654YiehUQWQJAbzaTvdQFq8n-EjzvSN6Tl7n6XeO6NJ_ofFH0PIh0f1Toe_deHw_j31JlKL7LcFovwrmo75dW3KntbCxpEaoG8YibZA)](https://www.star-history.com/?repos=ovonull%2FDocker-Proxy&type=date&legend=top-left)
+[![Star History Chart](https://api.star-history.com/chart?repos=ovonull/Docker-Proxy&type=date&legend=top-left-EjzvSN6Tl7n6XeO6NJ_ofFH0PIh0f1Toe_deHw_j31JlKL7LcFovwrmo75dW3KntbCxpEaoG8YibZA)](https://www.star-history.com/?repos=ovonull%2FDocker-Proxy&type=date&legend=top-left)

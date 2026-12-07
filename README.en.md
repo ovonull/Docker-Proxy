@@ -18,9 +18,9 @@
 [![HitCount](https://views.whatilearened.today/views/github/ovonull/Docker-Proxy.svg)](https://github.com/ovonull/Docker-Proxy)
 [![GitHub license](https://img.shields.io/github/license/ovonull/Docker-Proxy)](https://github.com/ovonull/Docker-Proxy/blob/main/LICENSE)
 
-📢 <a href="https://t.me/+ghs_XDp1vwxkMGU9" style="font-size: 15px;">Chat group</a>  | [Community Forum](https://www.dqzboy.com/community/)
-
 </div>
+
+> **Credits**: Based on [dqzboy/Docker-Proxy](https://github.com/dqzboy/Docker-Proxy), licensed under Apache 2.0. Thanks to the original author.
 
 ---
 
@@ -30,8 +30,6 @@
 <details>
 <summary><strong>Free Domain SSL Certificate Application</strong></summary>
 <div>
-
-**Method 1:** [Acme.sh automatically generates and renews free Let's Encrypt SSL certificates](https://www.dqzboy.com/16437.html)
 
 **Method 2:** Host your domain on [Cloudflare to enable free SSL certificates](https://www.cloudflare.com/zh-cn/application-services/products/ssl/)
 
@@ -54,7 +52,6 @@
 - [x] **Registry Management**: Each registry has independent configuration management, enabling online management of image proxies (registries) and service settings without the need to manually edit configuration files.
 - [x] **IP Access Control**: IP blacklists and whitelists to control who can pull images from this service. Supports both individual IPs and CIDR blocks.
 
-
 ## 📦 Deployment
 
 ### Docker Deployment
@@ -62,7 +59,6 @@ Download [`docker-compose.yaml`](./docker-compose.yaml) and run:
 ```bash
 docker compose up -d
 ```
-
 
 ### One-click deployment script
 The repository includes [`install/DockerProxy_Install.sh`](./install/DockerProxy_Install.sh), an interactive menu that completes "install dependencies → start Docker image acceleration  → (optional) render Nginx/Caddy reverse proxy" in one click.
@@ -100,40 +96,6 @@ The config file is mounted on the host at `./config/go-proxy/` (inside the conta
 **Default account**: root / admin@123   **Please change the default account and password promptly after deployment.**
 
 <br/>
-<table>
-    <tr>
-      <td width="50%" align="center"><b>Image Acceleration</b></td>
-      <td width="50%" align="center"><b>Image Search</b></td>
-    </tr>
-    <tr>
-        <td width="50%" align="center"><img src="https://cdn.jsdelivr.net/gh/dqzboy/Images/picture/hubcmdui-images.png?raw=true"></td>
-        <td width="50%" align="center"><img src="https://cdn.jsdelivr.net/gh/dqzboy/Images/picture/hubcmdui-images-search.png?raw=true"></td>
-    </tr>
-    <tr>
-      <td width="50%" align="center"><b>Registry Management</b></td>
-      <td width="50%" align="center"><b>Registry Configuration</b></td>
-    </tr>
-    <tr>
-        <td width="50%" align="center"><img src="https://cdn.jsdelivr.net/gh/dqzboy/Images/picture/hubcmdui-go-config.png?raw=true"></td>
-        <td width="50%" align="center"><img src="https://cdn.jsdelivr.net/gh/dqzboy/Images/picture/hubcmdui-registry-manager.png?raw=true"></td>
-    </tr>
-    <tr>
-      <td width="50%" align="center"><b>System Dashboard</b></td>
-      <td width="50%" align="center"><b>Traffic Monitoring</b></td>
-    </tr>
-    <tr>
-        <td width="50%" align="center"><img src="https://cdn.jsdelivr.net/gh/dqzboy/Images/picture/hubcmd-ui-dashboard.png?raw=true"></td>
-        <td width="50%" align="center"><img src="https://cdn.jsdelivr.net/gh/dqzboy/Images/picture/hubcmdui-Traffic.png?raw=true"></td>
-    </tr>
-    <tr>
-      <td width="50%" align="center"><b>Access Control</b></td>
-      <td width="50%" align="center"><b>Network Testing</b></td>
-    </tr>
-    <tr>
-        <td width="50%" align="center"><img src="https://cdn.jsdelivr.net/gh/dqzboy/Images/picture/hubcmd-ui-ipaccess.png?raw=true"></td>
-        <td width="50%" align="center"><img src="https://cdn.jsdelivr.net/gh/dqzboy/Images/picture/hubcmdui-network-test.png?raw=true"></td>
-    </tr>
-</table>
 
 ---
 
@@ -181,46 +143,6 @@ Service listens on `:3000` by default; admin entry at `http://localhost:3000/adm
 
 ---
 
-## 💌 Promotion
-
-<table>
-  <tr>
-    <td width="33.33%" align="center">
-      <a href="https://docker-proxy-desc.vercel.app/cloudcone.html"><img src="https://cdn.jsdelivr.net/gh/dqzboy/Images/dqzboy-proxy/111.png?raw=true" alt="CloudCone" width="280" height="158"><br><strong>CloudCone</strong></a><br>
-      <sub>Flexible pay-as-you-go cloud servers</sub>
-    </td>
-    <td width="33.33%" align="center">
-      <a href="https://docker-proxy-desc.vercel.app/dedione.html"><img src=https://cdn.jsdelivr.net/gh/dqzboy/Images/picture/dedione-vps.png?raw=true" alt="DediOne" width="280" height="158"><br><strong>DediOne</strong></a><br>
-      <sub>Fast and reliable web hosting services</sub>
-    </td>
-    <td width="33.33%" align="center">
-      <a href="https://docker-proxy-desc.vercel.app/dedirock.html"><img src="https://cdn.jsdelivr.net/gh/dqzboy/Images/picture/DediRock.png?raw=true" alt="DediRock" width="280" height="158"><br><strong>DediRock</strong></a><br>
-      <sub>Cost-effective VPS across multiple U.S. data centers</sub>
-    </td>
-  </tr>
-  <tr>
-      <td width="33.33%" align="center">
-      <a href="https://www.krill-code.com/register?invite=LV6LTOYQFV"><img src="https://cdn.jsdelivr.net/gh/dqzboy/Images/picture/krill-ai.png?raw=true" alt="AI Model API" width="280" height="158"><br><strong>AI</strong></a><br>
-      <sub> AI Model API Aggregation Relay Platform </sub>
-    </td>
-    <td width="33.33%" align="center">
-      <a href="https://docker-proxy-desc.vercel.app/racknerd.html"><img src="https://cdn.jsdelivr.net/gh/dqzboy/Images/dqzboy-proxy/Image_2025-07-07_16-14-49.png?raw=true" alt="RackNerd" width="280" height="158"><br><strong>RackNerd</strong></a><br>
-      <sub>Overseas VPS for websites and Docker services</sub>
-    </td>
-    <td width="33.33%"><!-- New promotion slot --></td>
-  </tr>
-</table>
-
----
-
-<p align="center">
-  <strong>Promotion Partnerships</strong><br>
-  We only accept reputable providers with stable, long-term operations<br>
-  <a href="https://t.me/RelayHubBot">Telegram</a> · <a href="mailto:support@dqzboy.com">support@dqzboy.com</a>
-</p>
-
----
-
 ## 🤝 Contributing
 
 Thanks to everyone who has contributed!
@@ -229,11 +151,6 @@ Thanks to everyone who has contributed!
   <img src="https://contrib.rocks/image?repo=ovonull/Docker-Proxy" />
 </a>
 
-## ❤ Acknowledgements
-Thanks to the following projects for their open-source contributions:
-
-The project references the registry proxy design ideas of [CNCF Distribution](https://distribution.github.io/distribution/).
-
 ## License
 Docker-Proxy is available under the [Apache 2 license](./LICENSE)
 
@@ -241,4 +158,4 @@ Docker-Proxy is available under the [Apache 2 license](./LICENSE)
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/chart?repos=ovonull/Docker-Proxy&type=date&legend=top-left&sealed_token=SfUpnp7CeJMr2_b654YiehUQWQJAbzaTvdQFq8n-EjzvSN6Tl7n6XeO6NJ_ofFH0PIh0f1Toe_deHw_j31JlKL7LcFovwrmo75dW3KntbCxpEaoG8YibZA)](https://www.star-history.com/?repos=ovonull%2FDocker-Proxy&type=date&legend=top-left)
+[![Star History Chart](https://api.star-history.com/chart?repos=ovonull/Docker-Proxy&type=date&legend=top-left-EjzvSN6Tl7n6XeO6NJ_ofFH0PIh0f1Toe_deHw_j31JlKL7LcFovwrmo75dW3KntbCxpEaoG8YibZA)](https://www.star-history.com/?repos=ovonull%2FDocker-Proxy&type=date&legend=top-left)

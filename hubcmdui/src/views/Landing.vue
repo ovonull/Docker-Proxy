@@ -673,10 +673,10 @@ function isGithubItem(m) {
 }
 
 // 判断某个菜单项是否属于内置默认项：用于给内置默认项加白底 pill 样式以与用户自建项区分
-// 内置默认项 = GitHub 入口 + 介绍入口（数据库 createDefaultMenuItems 写入的初始数据）
+// 内置默认项 = GitHub 入口（数据库 createDefaultMenuItems 写入的初始数据）
 // 识别依据（按优先级）：菜单文本 / 链接 / icon 三者任一命中即视为默认项；
-// 这样既能在用户保留 icon 的情况下识别（DB 插入时已带 icon='github' / 'book-open'），
-// 也能在用户改文本后仍通过 link 识别（默认 link 包含 github.com/ovonull/docker-proxy 或 docker-proxy-desc.vercel.app）
+// 这样既能在用户保留 icon 的情况下识别（DB 插入时已带 icon='github'），
+// 也能在用户改文本后仍通过 link 识别（默认 link 包含 github.com/ovonull/docker-proxy）
 function isDefaultItem(m) {
   if (!m) return false
   const text = String(m.text || '').trim()
@@ -684,10 +684,8 @@ function isDefaultItem(m) {
   const icon = String(m.icon || '').trim().toLowerCase()
   // GitHub 默认入口
   if (text === 'GitHub' || link.includes('github.com/ovonull/docker-proxy')) return true
-  // 介绍默认入口（指向 docker-proxy-desc.vercel.app）
-  if (text === '介绍' || link.includes('docker-proxy-desc.vercel.app')) return true
   // 兜底：icon 命中默认图标（用户改文本/链接后仍可识别）
-  if (icon === 'github' || icon === 'book-open') return true
+  if (icon === 'github') return true
   return false
 }
 

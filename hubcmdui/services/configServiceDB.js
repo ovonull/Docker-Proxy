@@ -125,25 +125,7 @@ class ConfigServiceDB {
           newTab: false,
           icon: "fa-solid fa-house"
         },
-        {
-          text: "介绍",
-          link: "https://docker-proxy-desc.vercel.app/",
-          newTab: true,
-          icon: "fa-solid fa-book-open"
-        },
-        {
-          text: "推广",
-          link: "https://dqzboy.github.io/proxyui/zanzhu",
-          newTab: false,
-          icon: "fa-solid fa-bullhorn"
-        },
-        {
-          text: "GitHub",
-          link: "https://github.com/dqzboy/hubcmdui",
-          newTab: true,
-          icon: "fa-brands fa-github"
-        }
-      ],
+                              ],
       monitoringConfig: {
         notificationType: 'wechat',
         webhookUrl: '',

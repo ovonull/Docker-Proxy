@@ -141,19 +141,6 @@ EOF
     fi
     echo
     echo "----------------------------------------------------------------------------------------------------------"
-    if [[ "$SCRIPT_LANG" == "en" ]]; then
-        echo -e "\033[32mVPS recommendations\033[0m"
-        echo -e "\033[34mDediOne   - Fast and reliable web hosting:    \033[34;4mhttps://docker-proxy-desc.vercel.app/dedione.html\033[0m"
-        echo -e "\033[34mDediRock  - Affordable US VPS:                \033[34;4mhttps://docker-proxy-desc.vercel.app/dedirock.html\033[0m"
-        echo -e "\033[34mRackNerd  - Cost-effective overseas VPS:      \033[34;4mhttps://docker-proxy-desc.vercel.app/racknerd.html\033[0m"
-        echo -e "\033[34mCloudCone - Flexible pay-as-you-go cloud VPS:  \033[34;4mhttps://docker-proxy-desc.vercel.app/cloudcone.html\033[0m"
-    else
-        echo -e "\033[32mVPS / 主机推荐\033[0m"
-        echo -e "\033[34mDediOne   - 快速可靠的网站托管服务：       \033[34;4mhttps://docker-proxy-desc.vercel.app/dedione.html\033[0m"
-        echo -e "\033[34mDediRock  - 美国多机房高性价比 VPS：       \033[34;4mhttps://docker-proxy-desc.vercel.app/dedirock.html\033[0m"
-        echo -e "\033[34mRackNerd  - 高性价比服务的海外 VPS：       \033[34;4mhttps://docker-proxy-desc.vercel.app/racknerd.html\033[0m"
-        echo -e "\033[34mCloudCone - 灵活按需付费的云服务器：       \033[34;4mhttps://docker-proxy-desc.vercel.app/cloudcone.html\033[0m"
-    fi
     echo "----------------------------------------------------------------------------------------------------------"
     echo
 }
@@ -1453,16 +1440,16 @@ docker_ver="docker-29.4.0"
 
 case $cpu_arch in
   "arm64")
-    docker_tgz="${docker_ver}-arm64.tgz"
-    url="https://gitcode.com/dqzboy/docker/releases/download/${docker_ver}/${docker_tgz}"
+    docker_tgz="${docker_ver}-aarch64.tgz"
+    url="https://download.docker.com/linux/static/stable/aarch64/${docker_tgz}"
     ;;
   "aarch64")
-    docker_tgz="${docker_ver}-arm64.tgz"
-    url="https://gitcode.com/dqzboy/docker/releases/download/${docker_ver}/${docker_tgz}"
+    docker_tgz="${docker_ver}-aarch64.tgz"
+    url="https://download.docker.com/linux/static/stable/aarch64/${docker_tgz}"
     ;;
   "x86_64")
     docker_tgz="${docker_ver}-amd64.tgz"
-    url="https://gitcode.com/dqzboy/docker/releases/download/${docker_ver}/${docker_tgz}"
+    url="https://download.docker.com/linux/static/stable/x86_64/${docker_tgz}"
     ;;
   *)
     ERROR "不支持的CPU架构: $cpu_arch"
@@ -1539,13 +1526,13 @@ save_path="/usr/local/bin"
 
 case $cpu_arch in
   "arm64")
-    url="https://gitcode.com/dqzboy/docker/releases/download/compose/docker-compose-linux-aarch64"
+    url="https://github.com/docker/compose/releases/latest/download/docker-compose-linux-aarch64"
     ;;
   "aarch64")
-    url="https://gitcode.com/dqzboy/docker/releases/download/compose/docker-compose-linux-aarch64"
+    url="https://github.com/docker/compose/releases/latest/download/docker-compose-linux-aarch64"
     ;;
   "x86_64")
-    url="https://gitcode.com/dqzboy/docker/releases/download/compose/docker-compose-linux-x86_64"
+    url="https://github.com/docker/compose/releases/latest/download/docker-compose-linux-x86_64"
     ;;
   *)
     ERROR "不支持的CPU架构: $cpu_arch"
@@ -2247,9 +2234,7 @@ if [[ "$SCRIPT_LANG" == "en" ]]; then
     INFO "Service ports:"
     INFO "Docker image proxy (go-proxy): 50000   │   Admin panel (hubcmd-ui): 30080"
     INFO
-    INFO "Community: https://t.me/Docker_Proxy"
     INFO "Repository: https://github.com/ovonull/Docker-Proxy"
-    INFO "Contact: https://t.me/RelayHubBot"
     INFO
     INFO "For cloud servers using domains and TLS, open ports 80 and 443 in the security group; otherwise open the service ports above."
     INFO
@@ -2274,18 +2259,12 @@ else
     INFO "服务对应监听端口(参考信息):"
     INFO "Docker 镜像加速(go-proxy): 50000   │   管理面板(hubcmd-ui): 30080"
     INFO
-    INFO "项目交流: https://t.me/Docker_Proxy"
     INFO "代码仓库: https://github.com/ovonull/Docker-Proxy"
-    INFO "合作联系: https://t.me/RelayHubBot"
     INFO
     INFO "若用云服务器并设域名及证书，需在安全组开放80、443端口；否则开放对应服务监听端口"
     INFO
     INFO "VPS / 主机推荐(AFF):"
 fi
-INFO "DediOne:   https://docker-proxy-desc.vercel.app/dedione.html"
-INFO "DediRock:  https://docker-proxy-desc.vercel.app/dedirock.html"
-INFO "RackNerd:  https://docker-proxy-desc.vercel.app/racknerd.html"
-INFO "CloudCone: https://docker-proxy-desc.vercel.app/cloudcone.html"
 INFO
 INFO "================================================================"
 }
@@ -3554,11 +3533,6 @@ else
     echo -e "║                ${LIGHT_CYAN}欢迎使用Docker-Proxy${RESET}                ║"
 fi
 echo -e "║                                                    ║"
-if [[ "$SCRIPT_LANG" == "en" ]]; then
-    echo -e "║        TG group: ${UNDERLINE}https://t.me/Docker_Proxy${RESET}         ║"
-else
-    echo -e "║        TG交流群: ${UNDERLINE}https://t.me/Docker_Proxy${RESET}         ║"
-fi
 echo -e "║                                                    ║"
 echo -e "║                                                    ║"
 echo -e "╚════════════════════════════════════════════════════╝"
