@@ -7,7 +7,6 @@
 #
 #   DESCRIPTION: 自建Docker镜像加速服务，零磁盘缓存，流量监控告警、代理管理、服务资源管理等功能。一键部署Docker、K8s、Quay、Ghcr、Nvcr镜像加速\管理服务.支持免服务器部署到Render.
 # 
-#  ORGANIZATION: DingQz dqzboy.com 浅时光博客
 #===============================================================================
 
 GREEN="\033[0;32m"
@@ -136,10 +135,8 @@ function SHOW_BANNER() {
 
 EOF
     if [[ "$SCRIPT_LANG" == "en" ]]; then
-        echo "                                    Blog: dqzboy.com"
         echo "                        Project: https://github.com/ovonull/Docker-Proxy"
     else
-        echo "                                    博客: dqzboy.com 浅时光博客"
         echo "                        项目地址: https://github.com/ovonull/Docker-Proxy"
     fi
     echo
@@ -275,9 +272,9 @@ CNGITRAW="https://gitee.com/boydqz/Docker-Proxy/raw/main"
 # 一键安装流程会把该状态传递给 INSTALL_DOCKER_PROXY，避免重复询问并据此决定是否配置上游代理。
 DEPLOY_REGION=""
 # docker registry（go-proxy 镜像）
-IMAGE_NAME="dqzboy/registry"
+IMAGE_NAME="ovonull/registry"
 # hubcmd-ui 管理面板镜像
-UI_IMAGE_NAME="dqzboy/hubcmd-ui"
+UI_IMAGE_NAME="ovonull/hubcmd-ui"
 DOCKER_COMPOSE_FILE="docker-compose.yaml"
 
 # Registry Domain prefix
@@ -1865,8 +1862,8 @@ SESSION_SECRET=$session_secret
 
 # 镜像地址 (可选覆盖, 等号右侧为默认值)
 # 若构建时未选择 latest 标签, 请在此显式指定对应标签, 否则默认拉取 :latest 会失败
-REGISTRY_IMAGE=dqzboy/registry:latest
-UI_IMAGE=dqzboy/hubcmd-ui:latest
+REGISTRY_IMAGE=ovonull/registry:latest
+UI_IMAGE=ovonull/hubcmd-ui:latest
 EOF
     chmod 600 "${PROXY_DIR}/.env"
     if [[ "$SCRIPT_LANG" == "en" ]]; then
@@ -2250,7 +2247,6 @@ if [[ "$SCRIPT_LANG" == "en" ]]; then
     INFO "Service ports:"
     INFO "Docker image proxy (go-proxy): 50000   │   Admin panel (hubcmd-ui): 30080"
     INFO
-    INFO "Author blog: https://dqzboy.com"
     INFO "Community: https://t.me/Docker_Proxy"
     INFO "Repository: https://github.com/ovonull/Docker-Proxy"
     INFO "Contact: https://t.me/RelayHubBot"
@@ -2278,7 +2274,6 @@ else
     INFO "服务对应监听端口(参考信息):"
     INFO "Docker 镜像加速(go-proxy): 50000   │   管理面板(hubcmd-ui): 30080"
     INFO
-    INFO "作者博客: https://dqzboy.com"
     INFO "项目交流: https://t.me/Docker_Proxy"
     INFO "代码仓库: https://github.com/ovonull/Docker-Proxy"
     INFO "合作联系: https://t.me/RelayHubBot"
@@ -3565,7 +3560,6 @@ else
     echo -e "║        TG交流群: ${UNDERLINE}https://t.me/Docker_Proxy${RESET}         ║"
 fi
 echo -e "║                                                    ║"
-echo -e "║                                       ${LIGHT_BLUE}by dqzboy${RESET}    ║"
 echo -e "║                                                    ║"
 echo -e "╚════════════════════════════════════════════════════╝"
 echo

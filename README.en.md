@@ -12,7 +12,6 @@
 
 <div align="center">
 
-[![Auth](https://img.shields.io/badge/Auth-dqzboy-ff69b4)](https://github.com/dqzboy)
 [![GitHub contributors](https://img.shields.io/github/contributors/ovonull/Docker-Proxy)](https://github.com/ovonull/Docker-Proxy/graphs/contributors)
 [![GitHub Issues](https://img.shields.io/github/issues/ovonull/Docker-Proxy.svg)](https://github.com/ovonull/Docker-Proxy/issues)
 [![GitHub Pull Requests](https://img.shields.io/github/stars/ovonull/Docker-Proxy)](https://github.com/ovonull/Docker-Proxy)
