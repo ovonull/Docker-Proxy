@@ -307,7 +307,7 @@ Docker Proxy 是一套**自建 Docker 镜像代理加速与管理服务**，支�
 
 ## 更多信息
 
-更多部署与配置说明，请查看项目文档或访问 GitHub 仓库：https://github.com/dqzboy/Docker-Proxy`,
+更多部署与配置说明，请查看项目文档或访问 GitHub 仓库：https://github.com/ovonull/Docker-Proxy`,
             published: 1
           },
           {
@@ -484,7 +484,7 @@ docker info
       if (menuCount.count === 0) {
         const defaultMenuItems = [
           // 顶部 GitHub 入口：用户可在后台「菜单管理」自由编辑文字、链接、是否新标签页打开
-          { text: 'GitHub', link: 'https://github.com/dqzboy/Docker-Proxy', icon: 'github', new_tab: 1, sort_order: 1 },
+          { text: 'GitHub', link: 'https://github.com/ovonull/Docker-Proxy', icon: 'github', new_tab: 1, sort_order: 1 },
           // 顶部「介绍」入口：指向项目介绍站点，同样可在后台「菜单管理」自由编辑
           { text: '介绍', link: 'https://docker-proxy-desc.vercel.app/', icon: 'book-open', new_tab: 1, sort_order: 2 }
         ];
@@ -513,7 +513,7 @@ docker info
   async ensureDefaultMenuItems() {
     if (await this.isMenuSeeded()) return;
     const builtIn = [
-      { text: 'GitHub', link: 'https://github.com/dqzboy/Docker-Proxy', icon: 'github', new_tab: 1, sort_order: 1 },
+      { text: 'GitHub', link: 'https://github.com/ovonull/Docker-Proxy', icon: 'github', new_tab: 1, sort_order: 1 },
       { text: '介绍', link: 'https://docker-proxy-desc.vercel.app/', icon: 'book-open', new_tab: 1, sort_order: 2 }
     ];
     try {

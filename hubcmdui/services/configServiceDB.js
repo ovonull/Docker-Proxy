@@ -8,7 +8,7 @@ const { encrypt, decrypt } = require('../lib/cryptoUtil');
 // 锁定（不可更改）站点信息的配置键前缀，接口层禁止写入
 const LOCK_PREFIX = '_lock_';
 // 锁定的 GitHub 仓库地址默认值
-const DEFAULT_GITHUB_URL = 'https://github.com/dqzboy/Docker-Proxy';
+const DEFAULT_GITHUB_URL = 'https://github.com/ovonull/Docker-Proxy';
 
 class ConfigServiceDB {
   /**

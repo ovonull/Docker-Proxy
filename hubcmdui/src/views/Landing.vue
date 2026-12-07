@@ -676,14 +676,14 @@ function isGithubItem(m) {
 // 内置默认项 = GitHub 入口 + 介绍入口（数据库 createDefaultMenuItems 写入的初始数据）
 // 识别依据（按优先级）：菜单文本 / 链接 / icon 三者任一命中即视为默认项；
 // 这样既能在用户保留 icon 的情况下识别（DB 插入时已带 icon='github' / 'book-open'），
-// 也能在用户改文本后仍通过 link 识别（默认 link 包含 github.com/dqzboy/docker-proxy 或 docker-proxy-desc.vercel.app）
+// 也能在用户改文本后仍通过 link 识别（默认 link 包含 github.com/ovonull/docker-proxy 或 docker-proxy-desc.vercel.app）
 function isDefaultItem(m) {
   if (!m) return false
   const text = String(m.text || '').trim()
   const link = String(m.link || '').toLowerCase()
   const icon = String(m.icon || '').trim().toLowerCase()
   // GitHub 默认入口
-  if (text === 'GitHub' || link.includes('github.com/dqzboy/docker-proxy')) return true
+  if (text === 'GitHub' || link.includes('github.com/ovonull/docker-proxy')) return true
   // 介绍默认入口（指向 docker-proxy-desc.vercel.app）
   if (text === '介绍' || link.includes('docker-proxy-desc.vercel.app')) return true
   // 兜底：icon 命中默认图标（用户改文本/链接后仍可识别）
@@ -1444,7 +1444,7 @@ const registryExampleHint = computed(() => {
 })
 
 const cfg = ref(null)
-const githubUrl = ref('https://github.com/dqzboy/Docker-Proxy')
+const githubUrl = ref('https://github.com/ovonull/Docker-Proxy')
 async function loadCfg() {
   try {
     cfg.value = await getConfig()

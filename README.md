@@ -13,11 +13,11 @@
 <div align="center">
 
 [![Auth](https://img.shields.io/badge/Auth-dqzboy-ff69b4)](https://github.com/dqzboy)
-[![GitHub contributors](https://img.shields.io/github/contributors/dqzboy/Docker-Proxy)](https://github.com/dqzboy/Docker-Proxy/graphs/contributors)
-[![GitHub Issues](https://img.shields.io/github/issues/dqzboy/Docker-Proxy.svg)](https://github.com/dqzboy/Docker-Proxy/issues)
-[![GitHub Pull Requests](https://img.shields.io/github/stars/dqzboy/Docker-Proxy)](https://github.com/dqzboy/Docker-Proxy)
-[![HitCount](https://views.whatilearened.today/views/github/dqzboy/Docker-Proxy.svg)](https://github.com/dqzboy/Docker-Proxy)
-[![GitHub license](https://img.shields.io/github/license/dqzboy/Docker-Proxy)](https://github.com/dqzboy/Docker-Proxy/blob/main/LICENSE)
+[![GitHub contributors](https://img.shields.io/github/contributors/ovonull/Docker-Proxy)](https://github.com/ovonull/Docker-Proxy/graphs/contributors)
+[![GitHub Issues](https://img.shields.io/github/issues/ovonull/Docker-Proxy.svg)](https://github.com/ovonull/Docker-Proxy/issues)
+[![GitHub Pull Requests](https://img.shields.io/github/stars/ovonull/Docker-Proxy)](https://github.com/ovonull/Docker-Proxy)
+[![HitCount](https://views.whatilearened.today/views/github/ovonull/Docker-Proxy.svg)](https://github.com/ovonull/Docker-Proxy)
+[![GitHub license](https://img.shields.io/github/license/ovonull/Docker-Proxy)](https://github.com/ovonull/Docker-Proxy/blob/main/LICENSE)
 
 📢 <a href="https://t.me/+ghs_XDp1vwxkMGU9" style="font-size: 15px;">交流群</a>  | [交流社区](https://www.dqzboy.com/community/)
 
@@ -75,13 +75,13 @@ yum -y install curl
 apt -y install curl
 
 # 国外环境
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/dqzboy/Docker-Proxy/main/install/DockerProxy_Install.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/ovonull/Docker-Proxy/main/install/DockerProxy_Install.sh)"
 
 # 国内环境cdn加速地址
-bash -c "$(curl -fsSL https://cdn.jsdelivr.net/gh/dqzboy/Docker-Proxy/install/DockerProxy_Install.sh)"
+bash -c "$(curl -fsSL https://cdn.jsdelivr.net/gh/ovonull/Docker-Proxy/install/DockerProxy_Install.sh)"
 
 # 国内Github代理地址
-bash -c "$(curl -fsSL https://ghp.ci/https://raw.githubusercontent.com/dqzboy/Docker-Proxy/main/install/DockerProxy_Install.sh)"
+bash -c "$(curl -fsSL https://ghp.ci/https://raw.githubusercontent.com/ovonull/Docker-Proxy/main/install/DockerProxy_Install.sh)"
 ```
 
 > 脚本会自动：检查并安装 Docker / Docker Compose；生成随机 `GO_PROXY_ADMIN_TOKEN` 写入 `.env`；可选部署 Nginx / Caddy 反代。
@@ -229,8 +229,8 @@ npm run dev
 
 感谢所有做过贡献的人!
 
-<a href="https://github.com/dqzboy/Docker-Proxy/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=dqzboy/Docker-Proxy" />
+<a href="https://github.com/ovonull/Docker-Proxy/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=ovonull/Docker-Proxy" />
 </a>
 
 ## ❤ 鸣谢
@@ -245,4 +245,4 @@ Docker-Proxy is available under the [Apache 2 license](./LICENSE)
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/chart?repos=dqzboy/Docker-Proxy&type=date&legend=top-left&sealed_token=SfUpnp7CeJMr2_b654YiehUQWQJAbzaTvdQFq8n-EjzvSN6Tl7n6XeO6NJ_ofFH0PIh0f1Toe_deHw_j31JlKL7LcFovwrmo75dW3KntbCxpEaoG8YibZA)](https://www.star-history.com/?repos=dqzboy%2FDocker-Proxy&type=date&legend=top-left)
+[![Star History Chart](https://api.star-history.com/chart?repos=ovonull/Docker-Proxy&type=date&legend=top-left&sealed_token=SfUpnp7CeJMr2_b654YiehUQWQJAbzaTvdQFq8n-EjzvSN6Tl7n6XeO6NJ_ofFH0PIh0f1Toe_deHw_j31JlKL7LcFovwrmo75dW3KntbCxpEaoG8YibZA)](https://www.star-history.com/?repos=ovonull%2FDocker-Proxy&type=date&legend=top-left)

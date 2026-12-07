@@ -9,7 +9,7 @@ const logger = require('../logger');
 const configServiceDB = require('../services/configServiceDB');
 const { requireLogin } = require('../middleware/auth');
 
-const DEFAULT_GITHUB_URL = 'https://github.com/dqzboy/Docker-Proxy';
+const DEFAULT_GITHUB_URL = 'https://github.com/ovonull/Docker-Proxy';
 
 // 前台落地页（/）是否展示。默认开启；后端存储键 configs.landingVisible。
 const LANDING_VISIBLE_KEY = 'landingVisible';

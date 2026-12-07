@@ -1,4 +1,4 @@
-module github.com/dqzboy/Docker-Proxy/go-proxy
+module github.com/ovonull/Docker-Proxy/go-proxy
 
 go 1.25.0
 
